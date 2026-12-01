@@ -212,6 +212,7 @@ function sanitizeFilename(name, ext = 'mp4') {
 function runYtDlpJson(targetUrl) {
   return new Promise((resolve, reject) => {
     const args = [
+      '--force-ipv4',
       '--js-runtimes',
       'node',
       '--extractor-args',
@@ -660,7 +661,8 @@ app.post('/api/jobs', async (req, res) => {
 
   const outputTemplate = path.join(tempDir, 'media.%(ext)s');
   const args = [
-    '--js-runtimes',
+    '--force-ipv4',
+      '--js-runtimes',
     'node',
     '--extractor-args',
     'youtubepot-bgutilscript:server_home=/root/bgutil-ytdlp-pot-provider/server',
