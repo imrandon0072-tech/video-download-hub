@@ -1,4 +1,4 @@
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, Instagram, Youtube } from 'lucide-react';
 import { NAV_LINKS, SITE_INFO } from '../data/siteData';
 import BrandLogo from './BrandLogo';
 
