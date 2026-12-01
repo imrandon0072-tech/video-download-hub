@@ -216,7 +216,7 @@ function runYtDlpJson(targetUrl) {
       'node',
       '--dump-single-json',
       '--no-playlist',
-      '--no-warnings',
+      '--verbose',
       '--socket-timeout',
       '20',
       '--',
