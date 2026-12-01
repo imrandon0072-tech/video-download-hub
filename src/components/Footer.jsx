@@ -1,0 +1,44 @@
+import { ArrowUp } from 'lucide-react';
+import { NAV_LINKS, SITE_INFO } from '../data/siteData';
+import BrandLogo from './BrandLogo';
+
+export default function Footer() {
+  return (
+    <footer className="border-t border-emerald-500/15 bg-[#050706] py-10">
+      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+        <div>
+          <div className="flex items-center gap-2.5">
+            <BrandLogo size="sm" />
+            <span className="font-display text-base font-bold text-white">{SITE_INFO.name}</span>
+          </div>
+          <p className="mt-2 text-xs text-zinc-400">{SITE_INFO.tagline}</p>
+        </div>
+
+        <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
+          {NAV_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="text-xs font-medium text-zinc-400 transition hover:text-emerald-400"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center justify-between gap-4 md:justify-end">
+          <p className="text-xs text-zinc-500">
+            &copy; {SITE_INFO.copyrightYear} {SITE_INFO.name}. All rights reserved.
+          </p>
+          <a
+            href="#top"
+            aria-label="Back to top"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300 transition hover:border-emerald-500/40 hover:text-emerald-400"
+          >
+            <ArrowUp className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}
