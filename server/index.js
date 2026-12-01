@@ -232,6 +232,7 @@ function runYtDlpJson(targetUrl) {
             reject(new Error('Metadata extraction timed out. Please try again.'));
             return;
           }
+          console.error("[yt-dlp FULL STDERR]", stderr);
           const msg = (stderr || err.message || 'Failed to inspect video URL').trim();
           reject(new Error(msg.split('\n').pop() || 'Extraction failed'));
           return;
