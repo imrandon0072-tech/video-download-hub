@@ -214,6 +214,8 @@ function runYtDlpJson(targetUrl) {
     const args = [
       '--js-runtimes',
       'node',
+      '--extractor-args',
+      'youtubepot-bgutilscript:server_home=/root/bgutil-ytdlp-pot-provider/server',
       '--dump-single-json',
       '--no-playlist',
       '--verbose',
@@ -658,6 +660,8 @@ app.post('/api/jobs', async (req, res) => {
   const args = [
     '--js-runtimes',
     'node',
+    '--extractor-args',
+    'youtubepot-bgutilscript:server_home=/root/bgutil-ytdlp-pot-provider/server',
     '--no-playlist',
     '--no-part',
     '--newline',
