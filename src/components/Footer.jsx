@@ -37,7 +37,7 @@ export default function Footer() {
             </span>
             <span className="text-xs font-semibold text-pink-400">Follow ↗</span>
           </a>
-          <a href="https://www.youtube.com/JALIMLIVE_0072" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 p-3 transition hover:border-red-500/50">
+          <a href="https://youtube.com/@jalimlive_0072?si=UoeaB2EFqEAkyoYw" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 p-3 transition hover:border-red-500/50">
             <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-red-500/10 text-red-400">
               <Youtube className="h-8 w-8" />
             </span>
