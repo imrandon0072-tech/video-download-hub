@@ -26,6 +26,15 @@ export default function Footer() {
           ))}
         </nav>
 
+        <div className="flex items-center gap-4">
+          <a href="https://www.instagram.com/imran._0072/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-zinc-400 hover:text-pink-400">
+            <Instagram className="h-5 w-5" />
+          </a>
+          <a href="https://www.youtube.com/@JALIMLIVE_0072" target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="text-zinc-400 hover:text-red-400">
+            <Youtube className="h-5 w-5" />
+          </a>
+        </div>
+
         <div className="flex items-center justify-between gap-4 md:justify-end">
           <p className="text-xs text-zinc-500">
             &copy; {SITE_INFO.copyrightYear} {SITE_INFO.name}. All rights reserved.
