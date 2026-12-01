@@ -26,12 +26,26 @@ export default function Footer() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-4">
-          <a href="https://www.instagram.com/imran._0072/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-zinc-400 hover:text-pink-400">
-            <Instagram className="h-5 w-5" />
+        <div className="flex flex-col gap-3">
+          <a href="https://www.instagram.com/imran._0072/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 p-3 transition hover:border-pink-500/50">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-pink-500/10 text-pink-400">
+              <Instagram className="h-8 w-8" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-semibold text-white">Instagram</span>
+              <span className="block text-xs text-zinc-400">imran._0072</span>
+            </span>
+            <span className="text-xs font-semibold text-pink-400">Follow ↗</span>
           </a>
-          <a href="https://www.youtube.com/@JALIMLIVE_0072" target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="text-zinc-400 hover:text-red-400">
-            <Youtube className="h-5 w-5" />
+          <a href="https://www.youtube.com/JALIMLIVE_0072" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 p-3 transition hover:border-red-500/50">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-red-500/10 text-red-400">
+              <Youtube className="h-8 w-8" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-semibold text-white">YouTube</span>
+              <span className="block text-xs text-zinc-400">JALIMLIVE_0072</span>
+            </span>
+            <span className="text-xs font-semibold text-red-400">Subscribe ↗</span>
           </a>
         </div>
 
