@@ -50,7 +50,7 @@ export const SUPPORTED_PLATFORMS = [
     formats: 'MP4 · M4A',
     maxQuality: '1080p Full HD',
     description: 'Download Reels, IGTV clips, and public video posts formatted cleanly for mobile playback.',
-    sampleUrl: 'https://www.instagram.com/reel/C8xSampleReel99/',
+    sampleUrl: 'https://www.instagram.com/reel/DgKlJ0cBexa/',
   },
   {
     id: 'tiktok',
@@ -58,7 +58,7 @@ export const SUPPORTED_PLATFORMS = [
     formats: 'MP4 · MP3',
     maxQuality: '1080p HD',
     description: 'Grab short-form clips and trending audio tracks rapidly right inside your mobile or desktop browser.',
-    sampleUrl: 'https://www.tiktok.com/@creators/video/7348291048291041234',
+    sampleUrl: 'https://www.tiktok.com/@scout2015/video/6718335390845095173',
   },
   {
     id: 'facebook',
@@ -66,7 +66,7 @@ export const SUPPORTED_PLATFORMS = [
     formats: 'MP4 · MP3',
     maxQuality: '1080p Full HD',
     description: 'Fetch public Watch videos, Reels, and shared page clips in both SD and High Definition.',
-    sampleUrl: 'https://www.facebook.com/watch/?v=10153231379946729',
+    sampleUrl: 'https://www.facebook.com/ellentv/videos/579283510577600',
   },
   {
     id: 'twitter',
@@ -74,7 +74,7 @@ export const SUPPORTED_PLATFORMS = [
     formats: 'MP4 · GIF',
     maxQuality: '1080p HD',
     description: 'Save embedded post videos and animated clips in lightweight, share-ready MP4 files.',
-    sampleUrl: 'https://x.com/nasa/status/1777412345678901234',
+    sampleUrl: 'https://x.com/NASA/status/1736900843813605759',
   },
   {
     id: 'vimeo',
@@ -90,7 +90,7 @@ export const SUPPORTED_PLATFORMS = [
     formats: 'MP4 · Audio Sync',
     maxQuality: '1080p HD',
     description: 'Combine Reddit video and audio streams seamlessly into a single playable MP4 download.',
-    sampleUrl: 'https://www.reddit.com/r/videos/comments/sample123/demo_clip/',
+    sampleUrl: 'https://www.reddit.com/r/funnyvideos/comments/15byye8/turning_delay_into_play_these_guys_know_how_to/',
   },
   {
     id: 'direct',

@@ -4,6 +4,7 @@ import {
   CheckCircle2,
   ClipboardPaste,
   Film,
+  Image as ImageIcon,
   Link2,
   Loader2,
   Music,
@@ -131,6 +132,7 @@ export default function DownloaderHero({
           ext: option.ext,
           audioOnly: Boolean(option.audioOnly),
           title: analysis.title,
+          analysisId: analysis.analysisId,
           authorized,
         }),
       });
@@ -451,7 +453,9 @@ export default function DownloaderHero({
                         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                           <div className="flex items-center gap-3">
                             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-400">
-                              {option.type === 'audio' ? (
+                              {option.type === 'image' ? (
+                                <ImageIcon className="h-4 w-4" aria-hidden="true" />
+                              ) : option.type === 'audio' ? (
                                 <Music className="h-4 w-4" aria-hidden="true" />
                               ) : (
                                 <Film className="h-4 w-4" aria-hidden="true" />
