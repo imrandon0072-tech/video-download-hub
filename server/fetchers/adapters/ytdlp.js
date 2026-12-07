@@ -13,8 +13,6 @@ function runYtDlpJson(targetUrl, logger) {
       'node',
       '--extractor-args',
       'youtubepot-bgutilscript:server_home=/root/bgutil-ytdlp-pot-provider/server',
-      '--extractor-args',
-      'youtube:player_client=default,mweb',
       '--dump-single-json',
       '--no-playlist',
       '--verbose',
