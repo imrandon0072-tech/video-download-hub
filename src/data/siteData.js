@@ -6,6 +6,7 @@ export const SITE_INFO = {
 };
 
 export const NAV_LINKS = [
+  { label: '3D Office', href: '#office' },
   { label: 'Downloader', href: '#downloader' },
   { label: 'Platforms', href: '#platforms' },
   { label: 'How It Works', href: '#how-it-works' },
