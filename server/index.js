@@ -12,12 +12,14 @@ import {
   createFetcherStack,
   fetchWithSafeRedirects,
   formatBytes,
+  friendlyInstagramError,
   getInstagramShortcode,
   sanitizeFilename,
   validateCdnUrl,
   validateExternalUrl,
   validateInstagramCdnUrl,
 } from './fetchers/index.js';
+import { toPublicMessage } from './fetchers/errors.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -82,12 +84,24 @@ app.post('/api/analyze', async (req, res) => {
       capabilities: await refreshCapabilities(),
       stores: { igAnalyses, apiAnalyses },
     });
-    res.json({ result, fetcher: fetcherId, attempts });
+    res.json({
+      result,
+      fetcher: fetcherId,
+      attempts: (attempts || []).map(({ fetcherId: id, code, status }) => ({ fetcherId: id, code, status })),
+    });
   } catch (err) {
     res.status(err.status || 422).json({
       error: err.message,
       ...(err.code ? { code: err.code } : {}),
-      ...(err.attempts ? { attempts: err.attempts } : {}),
+      ...(err.attempts
+        ? {
+            attempts: err.attempts.map(({ fetcherId: id, code, status }) => ({
+              fetcherId: id,
+              code,
+              status,
+            })),
+          }
+        : {}),
     });
   }
 });
@@ -364,7 +378,11 @@ app.post('/api/jobs', async (req, res) => {
     }
     if (code !== 0) {
       job.status = 'error';
-      job.error = stderrTail.trim().split('\n').pop() || 'Extraction failed during download.';
+      const raw = stderrTail.trim().split('\n').pop() || '';
+      const friendly =
+        (checked.host.includes('instagram') ? friendlyInstagramError(raw) : null) ||
+        toPublicMessage(raw, { fallback: 'Download failed. Please try again.' });
+      job.error = friendly;
       await fsp.rm(tempDir, { recursive: true, force: true }).catch(() => {});
       return;
     }

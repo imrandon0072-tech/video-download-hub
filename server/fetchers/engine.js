@@ -9,7 +9,10 @@ function mergeMetadata(result, metadata) {
 }
 
 function selectBestError(attempts, host) {
-  const friendly = [...attempts].reverse().find((attempt) => attempt.friendly);
+  // Highest-priority adapter wins: for Instagram links the dedicated
+  // adapter is authoritative, so its classification must not be overwritten
+  // by a lower-priority fallback's message.
+  const friendly = attempts.find((attempt) => attempt.friendly);
   const best = friendly || attempts[attempts.length - 1];
   if (!best) {
     return new FetcherError('Could not extract media info.', {
@@ -17,10 +20,7 @@ function selectBestError(attempts, host) {
       code: 'FETCH_FAILED',
     });
   }
-  let message = best.message;
-  if (!friendly && best.code === 'YTDLP_FAILED' && !host.includes('instagram')) {
-    message = `Could not extract media info: ${message}`;
-  }
+  const message = best.message;
   return new FetcherError(message, {
     status: best.status || 422,
     code: best.code || 'FETCH_FAILED',

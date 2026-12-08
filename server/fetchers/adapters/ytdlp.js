@@ -1,5 +1,5 @@
 import { execFile } from 'node:child_process';
-import { FetcherError } from '../errors.js';
+import { FetcherError, toPublicMessage } from '../errors.js';
 import { formatBytes, formatDuration } from '../util.js';
 import { friendlyInstagramError } from './instagram.js';
 
@@ -15,7 +15,8 @@ function runYtDlpJson(targetUrl, logger) {
       'youtubepot-bgutilscript:server_home=/root/bgutil-ytdlp-pot-provider/server',
       '--dump-single-json',
       '--no-playlist',
-      '--verbose',
+      '--no-warnings',
+      '--no-progress',
       '--socket-timeout',
       '20',
       '--',
@@ -209,6 +210,28 @@ function buildFormatsFromInfo(info, hasFfmpeg) {
   return options;
 }
 
+const TRANSIENT_RE = /timed? ?out|timeout|connection|network|econn|socket|http error 5\d\d|rate[- ]?limit|too many requests/i;
+
+function isTransient(message) {
+  const text = String(message || '');
+  // The 45 s exec timeout has already been spent; retrying it would double
+  // the user-visible latency for no gain.
+  if (text === 'Metadata extraction timed out. Please try again.') return false;
+  return TRANSIENT_RE.test(text);
+}
+
+/** One extra attempt with backoff for transient extractor failures. */
+async function runYtDlpJsonWithRetry(targetUrl, logger) {
+  try {
+    return await runYtDlpJson(targetUrl, logger);
+  } catch (err) {
+    if (!isTransient(err.message)) throw err;
+    logger.warn('retrying yt-dlp after transient failure', { message: err.message });
+    await new Promise((resolve) => setTimeout(resolve, 700));
+    return runYtDlpJson(targetUrl, logger);
+  }
+}
+
 export function createYtDlpAdapter({ logger, capabilitiesProvider }) {
   return {
     id: 'ytdlp',
@@ -232,16 +255,17 @@ export function createYtDlpAdapter({ logger, capabilitiesProvider }) {
       logger.info('extracting metadata via yt-dlp', { host: ctx.host });
       let info;
       try {
-        info = await runYtDlpJson(ctx.url, logger);
+        info = await runYtDlpJsonWithRetry(ctx.url, logger);
       } catch (err) {
-        const friendly = ctx.host.includes('instagram')
-          ? friendlyInstagramError(err.message)
-          : null;
-        throw new FetcherError(friendly || err.message, {
-          status: 422,
-          code: 'YTDLP_FAILED',
+        const friendly =
+          (ctx.host.includes('instagram') ? friendlyInstagramError(err.message) : null) ||
+          toPublicMessage(err.message);
+        const timedOut = /timed? ?out|timeout/i.test(err.message);
+        throw new FetcherError(friendly, {
+          status: timedOut ? 504 : 422,
+          code: timedOut ? 'YTDLP_TIMEOUT' : 'YTDLP_FAILED',
           fetcherId: 'ytdlp',
-          friendly: Boolean(friendly),
+          friendly: true,
           cause: err,
         });
       }
